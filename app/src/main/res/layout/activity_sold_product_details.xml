@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorOffWhite"
+    android:orientation="vertical"
+    tools:context=".ui.activities.SoldProductDetailsActivity">
+
+    <include
+        android:id="@+id/toolbar"
+        layout="@layout/layout_toolbar" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/section_padding">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/item_grey_border_background"
+                android:orientation="vertical"
+                android:padding="@dimen/section_padding">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <ms.cs.farmconnect.utils.FCTextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/lbl_order_id"
+                        android:textColor="@color/colorSecondaryText"
+                        android:textSize="@dimen/summary_textSize" />
+
+                    <ms.cs.farmconnect.utils.FCTextView
+                        android:id="@+id/tv_sold_product_order_id"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/item_value_text_color"
+                        android:textSize="@dimen/rv_item_price_textSize"
+                        tools:text="8Zk2pQx1" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/summary_row_marginTop"
+                    android:orientation="horizontal">
+
+                    <ms.cs.farmconnect.utils.FCTextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/lbl_order_date"
+                        android:textColor="@color/colorSecondaryText"
+                        android:textSize="@dimen/summary_textSize" />
+
+                    <ms.cs.farmconnect.utils.FCTextView
+                        android:id="@+id/tv_sold_product_order_date"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/item_value_text_color"
+                        android:textSize="@dimen/summary_textSize"
+                        tools:text="24 Apr 2024 10:15" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <ms.cs.farmconnect.utils.FCTextViewBold
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/section_marginTop"
+                android:layout_marginBottom="@dimen/section_label_marginBottom"
+                android:text="@string/lbl_product_sold"
+                android:textColor="@color/item_value_text_color"
+                android:textSize="@dimen/section_label_textSize" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/colorWhite"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/item_list_padding">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/rv_item_image_background"
+                    android:padding="@dimen/item_image_padding">
+
+                    <ImageView
+                        android:id="@+id/iv_sold_product_image"
+                        android:layout_width="@dimen/item_image_width"
+                        android:layout_height="@dimen/item_image_height"
+                        android:contentDescription="@string/content_description"
+                        android:scaleType="fitXY" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/item_image_title_price_marginStart"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <ms.cs.farmconnect.utils.FCTextViewBold
+                        android:id="@+id/tv_sold_product_title"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/item_value_text_color"
+                        android:textSize="@dimen/rv_item_name_textSize"
+                        tools:text="Fresh strawberries" />
+
+                    <ms.cs.farmconnect.utils.FCTextView
+                        android:id="@+id/tv_sold_product_price"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/rv_item_price_marginTop"
+                        android:textColor="@color/item_value_text_color"
+                        android:textSize="@dimen/rv_item_price_textSize"
+                        android:textStyle="bold"
+                        tools:text="$4" />
+
+                    <ms.cs.farmconnect.utils.FCTextView
+                        android:id="@+id/tv_sold_product_quantity"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/rv_item_price_marginTop"
+                        android:textColor="@color/colorSecondaryText"
+                        android:textSize="@dimen/rv_item_price_textSize"
+                        tools:text="Quantity: 2" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <ms.cs.farmconnect.utils.FCTextViewBold
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/section_marginTop"
+                android:layout_marginBottom="@dimen/section_label_marginBottom"
+                android:text="@string/lbl_deliver_to"
+                android:textColor="@color/item_value_text_color"
+                android:textSize="@dimen/section_label_textSize" />
+
+            <include
+                android:id="@+id/address_block"
+                layout="@layout/layout_address_block" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/section_marginTop"
+                android:orientation="horizontal">
+
+                <ms.cs.farmconnect.utils.FCTextViewBold
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/lbl_sale_amount"
+                    android:textColor="@color/item_value_text_color"
+                    android:textSize="@dimen/summary_total_textSize" />
+
+                <ms.cs.farmconnect.utils.FCTextViewBold
+                    android:id="@+id/tv_sold_product_total_amount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/item_value_text_color"
+                    android:textSize="@dimen/summary_total_textSize"
+                    tools:text="$8.00" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

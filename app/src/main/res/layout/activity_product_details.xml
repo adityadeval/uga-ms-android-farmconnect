@@ -143,6 +143,99 @@
                     android:textStyle="bold"
                     tools:text="5" />
             </LinearLayout>
+
+            <!-- Shown to customers only: quantity, "Add to cart" and, once the product is in the cart, "Go to cart". -->
+            <LinearLayout
+                android:id="@+id/ll_product_details_actions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/product_details_label_margin"
+                android:layout_marginEnd="@dimen/product_details_label_margin"
+                android:layout_marginBottom="@dimen/product_details_label_margin"
+                android:orientation="vertical"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/ll_product_details_quantity">
+
+                <LinearLayout
+                    android:id="@+id/ll_product_details_select_quantity"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ms.cs.farmconnect.utils.FCTextViewBold
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/lbl_select_quantity"
+                        android:textColor="@color/item_value_text_color"
+                        android:textSize="@dimen/product_details_label_textSize" />
+
+                    <ms.cs.farmconnect.utils.FCTextViewBold
+                        android:id="@+id/tv_quantity_minus"
+                        android:layout_width="@dimen/quantity_button_size"
+                        android:layout_height="@dimen/quantity_button_size"
+                        android:background="@drawable/item_grey_border_background"
+                        android:contentDescription="@string/content_description_decrease_quantity"
+                        android:foreground="?attr/selectableItemBackground"
+                        android:gravity="center"
+                        android:text="@string/symbol_minus"
+                        android:textColor="@color/item_value_text_color"
+                        android:textSize="@dimen/quantity_button_textSize" />
+
+                    <ms.cs.farmconnect.utils.FCTextViewBold
+                        android:id="@+id/tv_selected_quantity"
+                        android:layout_width="@dimen/quantity_button_size"
+                        android:layout_height="@dimen/quantity_button_size"
+                        android:gravity="center"
+                        android:text="1"
+                        android:textColor="@color/item_value_text_color"
+                        android:textSize="@dimen/product_details_label_textSize" />
+
+                    <ms.cs.farmconnect.utils.FCTextViewBold
+                        android:id="@+id/tv_quantity_plus"
+                        android:layout_width="@dimen/quantity_button_size"
+                        android:layout_height="@dimen/quantity_button_size"
+                        android:background="@drawable/item_grey_border_background"
+                        android:contentDescription="@string/content_description_increase_quantity"
+                        android:foreground="?attr/selectableItemBackground"
+                        android:gravity="center"
+                        android:text="@string/symbol_plus"
+                        android:textColor="@color/item_value_text_color"
+                        android:textSize="@dimen/quantity_button_textSize" />
+                </LinearLayout>
+
+                <ms.cs.farmconnect.utils.FCButton
+                    android:id="@+id/btn_add_to_cart"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/product_details_button_marginTop"
+                    android:background="@drawable/button_background"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:gravity="center"
+                    android:paddingTop="@dimen/btn_padding"
+                    android:paddingBottom="@dimen/btn_padding"
+                    android:text="@string/btn_lbl_add_to_cart"
+                    android:textColor="@android:color/white"
+                    android:textSize="@dimen/btn_textSize" />
+
+                <ms.cs.farmconnect.utils.FCButton
+                    android:id="@+id/btn_go_to_cart"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/product_details_button_marginTop"
+                    android:background="@drawable/button_background"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:gravity="center"
+                    android:paddingTop="@dimen/btn_padding"
+                    android:paddingBottom="@dimen/btn_padding"
+                    android:text="@string/btn_lbl_go_to_cart"
+                    android:textColor="@android:color/white"
+                    android:textSize="@dimen/btn_textSize"
+                    android:visibility="gone" />
+            </LinearLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
 

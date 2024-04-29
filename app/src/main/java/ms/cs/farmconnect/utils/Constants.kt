@@ -1,5 +1,9 @@
 package ms.cs.farmconnect.utils
 
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import ms.cs.farmconnect.models.CartItem
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
@@ -75,5 +79,51 @@ object Constants {
          */
         return MimeTypeMap.getSingleton()
             .getExtensionFromMimeType(activity.contentResolver.getType(uri!!))
+    }
+
+    // Firestore collections and fields of the cart, the addresses and the orders.
+    const val CART_ITEMS: String = "cart_items"
+    const val ADDRESSES: String = "addresses"
+    const val ORDERS: String = "orders"
+    const val SOLD_PRODUCTS: String = "sold_products"
+    const val CART_QUANTITY: String = "cart_quantity"
+    const val STOCK_QUANTITY: String = "stock_quantity"
+
+    // Intent extras.
+    const val EXTRA_SELECT_ADDRESS: String = "extra_select_address"
+    const val EXTRA_SELECTED_ADDRESS: String = "extra_selected_address"
+    const val EXTRA_ADDRESS_DETAILS: String = "extra_address_details"
+    const val EXTRA_ORDER_DETAILS: String = "extra_order_details"
+    const val EXTRA_SOLD_PRODUCT_DETAILS: String = "extra_sold_product_details"
+
+    // Address types.
+    const val HOME: String = "Home"
+    const val OFFICE: String = "Office"
+    const val OTHER: String = "Other"
+
+    // One flat delivery charge per order.
+    const val DELIVERY_CHARGE: Double = 5.0
+
+    /**
+     * Sum of price x quantity over the items. An item that is out of stock has quantity 0.
+     */
+    fun cartSubTotal(items: List<CartItem>): Double {
+        var subTotal = 0.0
+        for (item in items) {
+            subTotal += (item.price.toDoubleOrNull() ?: 0.0) * (item.cart_quantity.toIntOrNull() ?: 0)
+        }
+        return subTotal
+    }
+
+    fun deliveryChargeFor(subTotal: Double): Double {
+        return if (subTotal > 0) DELIVERY_CHARGE else 0.0
+    }
+
+    fun formatAmount(amount: Double): String {
+        return "$" + String.format(Locale.US, "%.2f", amount)
+    }
+
+    fun formatDate(timeInMillis: Long): String {
+        return SimpleDateFormat("dd MMM yyyy HH:mm", Locale.getDefault()).format(Date(timeInMillis))
     }
 }

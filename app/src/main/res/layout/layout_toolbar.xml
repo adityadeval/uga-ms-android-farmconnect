@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The toolbar with a centred title that the cart, address and order screens include. -->
+<androidx.appcompat.widget.Toolbar xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/toolbar_common"
+    android:layout_width="match_parent"
+    android:layout_height="?attr/actionBarSize"
+    android:background="@drawable/app_gradient_color_background">
+
+    <TextView
+        android:id="@+id/tv_toolbar_title"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:paddingStart="@dimen/tv_title_left_padding"
+        android:paddingEnd="0dp"
+        android:textColor="@color/colorWhite"
+        android:textSize="@dimen/tv_title_text_size"
+        android:textStyle="bold" />
+</androidx.appcompat.widget.Toolbar>

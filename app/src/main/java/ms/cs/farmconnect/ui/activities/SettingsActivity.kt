@@ -44,6 +44,11 @@ class SettingsActivity : BaseActivity(), View.OnClickListener {
 
         btn_logout.setOnClickListener(this@SettingsActivity)
         tv_edit.setOnClickListener(this@SettingsActivity)
+
+        // The Addresses row opens the list of the user's delivery addresses.
+        findViewById<View>(R.id.ll_address).setOnClickListener {
+            startActivity(Intent(this@SettingsActivity, AddressListActivity::class.java))
+        }
     }
 
     // Create a back button in the toolbar of the Settings Activity.

@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.View
@@ -79,7 +80,10 @@ class AddProductActivity : BaseActivity(), View.OnClickListener {
                     // Check if External storage permission has been granted by user already. If not, ask for it.
                     // We already ask for this permission during profile creation for the profile photo.
                     // But user might choose not to add profile image, in which case, the app won't have asked for the storage permissions.
-                    if (ContextCompat.checkSelfPermission(
+                    // From Android 13 this permission no longer exists and is never granted. The gallery picker
+                    // gives access to the chosen image by itself, so the check only applies to older versions.
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU ||
+                        ContextCompat.checkSelfPermission(
                             this,
                             Manifest.permission.READ_EXTERNAL_STORAGE
                         )

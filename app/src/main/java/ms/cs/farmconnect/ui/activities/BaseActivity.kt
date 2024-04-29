@@ -1,5 +1,7 @@
 package ms.cs.farmconnect.ui.activities
 
+import android.widget.TextView
+import androidx.appcompat.widget.Toolbar
 import android.app.Dialog
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -67,6 +69,24 @@ open class BaseActivity : AppCompatActivity() {
     // Function to allow user to dismiss the progress dialog.
     fun hideProgressDialog() {
         mProgressDialog.dismiss()
+    }
+
+
+    /**
+     * Sets up the toolbar of layout_toolbar.xml: the given title and a back arrow.
+     */
+    protected fun setupToolbar(toolbar: Toolbar, titleView: TextView, titleResId: Int) {
+        setSupportActionBar(toolbar)
+        titleView.setText(titleResId)
+
+        val actionBar = supportActionBar
+        if (actionBar != null) {
+            actionBar.setDisplayShowTitleEnabled(false)
+            actionBar.setDisplayHomeAsUpEnabled(true)
+            actionBar.setHomeAsUpIndicator(R.drawable.ic_white_color_back_24dp)
+        }
+
+        toolbar.setNavigationOnClickListener { onBackPressed() }
     }
 
     fun doubleBackToExit() {

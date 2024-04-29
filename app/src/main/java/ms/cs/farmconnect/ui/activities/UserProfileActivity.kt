@@ -138,7 +138,10 @@ class UserProfileActivity : BaseActivity(), View.OnClickListener {
 
                     // Here we will check if the READ_EXTERNAL_STORAGE permission is already granted for our app.
                     // If not, then execution of else happens where we request for the permission.
-                    if (ContextCompat.checkSelfPermission(
+                    // From Android 13 this permission no longer exists and is never granted. The gallery picker
+                    // gives access to the chosen image by itself, so the check only applies to older versions.
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU ||
+                        ContextCompat.checkSelfPermission(
                             this,
                             Manifest.permission.READ_EXTERNAL_STORAGE
                         )

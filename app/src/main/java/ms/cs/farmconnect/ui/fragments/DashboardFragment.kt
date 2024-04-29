@@ -1,5 +1,6 @@
 package ms.cs.farmconnect.ui.fragments
 
+import ms.cs.farmconnect.ui.activities.CartListActivity
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
@@ -71,6 +72,11 @@ class DashboardFragment : BaseFragment() {
         val id = item.itemId
 
         when (id) {
+            R.id.action_cart -> {
+                startActivity(Intent(activity, CartListActivity::class.java))
+                return true
+            }
+
             R.id.action_settings -> {
                 startActivity(Intent(activity, SettingsActivity::class.java))
                 return true

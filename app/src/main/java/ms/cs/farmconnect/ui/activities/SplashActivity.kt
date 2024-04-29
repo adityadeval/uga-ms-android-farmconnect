@@ -1,5 +1,6 @@
 package ms.cs.farmconnect.ui.activities
 
+import ms.cs.farmconnect.firestore.FirestoreClass
 import android.content.Intent
 import android.os.Build
 import androidx.appcompat.app.AppCompatActivity
@@ -27,7 +28,13 @@ class SplashActivity : AppCompatActivity() {
         @Suppress("DEPRECATION")
         Handler().postDelayed(
             {
-                startActivity(Intent(this@SplashActivity, DashboardActivity::class.java))
+                // A user who is still logged in goes straight to the dashboard; everyone else logs in first.
+                val nextScreen = if (FirestoreClass().getCurrentUserID().isNotEmpty()) {
+                    DashboardActivity::class.java
+                } else {
+                    LoginActivity::class.java
+                }
+                startActivity(Intent(this@SplashActivity, nextScreen))
                 finish()
             },
             3000

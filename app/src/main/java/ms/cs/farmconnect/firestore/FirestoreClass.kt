@@ -1,5 +1,16 @@
 package ms.cs.farmconnect.firestore
 
+import com.google.android.gms.tasks.Tasks
+import com.google.firebase.firestore.DocumentSnapshot
+import ms.cs.farmconnect.models.Address
+import ms.cs.farmconnect.models.CartItem
+import ms.cs.farmconnect.models.Order
+import ms.cs.farmconnect.models.SoldProduct
+import ms.cs.farmconnect.ui.activities.AddEditAddressActivity
+import ms.cs.farmconnect.ui.activities.AddressListActivity
+import ms.cs.farmconnect.ui.activities.CartListActivity
+import ms.cs.farmconnect.ui.activities.CheckoutActivity
+import ms.cs.farmconnect.ui.fragments.OrdersFragment
 import android.app.Activity
 import android.content.Context
 import android.content.SharedPreferences
@@ -398,6 +409,287 @@ class FirestoreClass {
             }
     }
 
+    // ------------------------------------------------------------------------------------- Cart
 
+    /**
+     * A cart document is named after the user and the product. Adding the same product a second
+     * time therefore overwrites the first document instead of creating a duplicate.
+     */
+    private fun cartItemId(productId: String): String {
+        return "${getCurrentUserID()}_$productId"
+    }
 
+    fun addCartItem(activity: ProductDetailsActivity, cartItem: CartItem) {
+        mFireStore.collection(Constants.CART_ITEMS)
+            .document(cartItemId(cartItem.product_id))
+            .set(cartItem, SetOptions.merge())
+            .addOnSuccessListener {
+                activity.addToCartSuccess()
+            }
+            .addOnFailureListener { e ->
+                activity.hideProgressDialog()
+                Log.e(activity.javaClass.simpleName, "Error while adding the item to the cart.", e)
+            }
+    }
+
+    fun checkIfItemExistsInCart(activity: ProductDetailsActivity, productId: String) {
+        mFireStore.collection(Constants.CART_ITEMS)
+            .document(cartItemId(productId))
+            .get()
+            .addOnSuccessListener { document ->
+                activity.cartCheckSuccess(document.exists())
+            }
+            .addOnFailureListener { e ->
+                Log.e(activity.javaClass.simpleName, "Error while checking the cart.", e)
+            }
+    }
+
+    /**
+     * Loads the cart of the logged in user. The stock of every product in it is read again, because
+     * another customer may have bought the product since it was added to the cart.
+     */
+    fun getCartList(activity: Activity) {
+        mFireStore.collection(Constants.CART_ITEMS)
+            .whereEqualTo(Constants.USER_ID, getCurrentUserID())
+            .get()
+            .addOnSuccessListener { result ->
+                val cartList: ArrayList<CartItem> = ArrayList()
+                for (document in result.documents) {
+                    val cartItem = document.toObject(CartItem::class.java) ?: continue
+                    cartItem.id = document.id
+                    cartList.add(cartItem)
+                }
+                refreshStockOfCartItems(activity, cartList)
+            }
+            .addOnFailureListener { e ->
+                cartListFailure(activity, e)
+            }
+    }
+
+    private fun refreshStockOfCartItems(activity: Activity, cartList: ArrayList<CartItem>) {
+        val productReads = cartList.map { cartItem ->
+            mFireStore.collection(Constants.PRODUCTS).document(cartItem.product_id).get()
+        }
+
+        Tasks.whenAllSuccess<DocumentSnapshot>(productReads)
+            .addOnSuccessListener { products ->
+                for ((index, product) in products.withIndex()) {
+                    // A product that was deleted by its farmer has no document: its stock counts as 0.
+                    val stock = product.getString(Constants.STOCK_QUANTITY)?.toIntOrNull() ?: 0
+                    val cartItem = cartList[index]
+                    cartItem.stock_quantity = stock.toString()
+                    if ((cartItem.cart_quantity.toIntOrNull() ?: 0) > stock) {
+                        cartItem.cart_quantity = stock.toString()
+                    }
+                }
+
+                when (activity) {
+                    is CartListActivity -> activity.successCartItemsList(cartList)
+                    is CheckoutActivity -> activity.successCartItemsList(cartList)
+                }
+            }
+            .addOnFailureListener { e ->
+                cartListFailure(activity, e)
+            }
+    }
+
+    private fun cartListFailure(activity: Activity, e: Exception) {
+        when (activity) {
+            is CartListActivity -> activity.hideProgressDialog()
+            is CheckoutActivity -> activity.hideProgressDialog()
+        }
+        Log.e(activity.javaClass.simpleName, "Error while getting the cart list.", e)
+    }
+
+    fun updateCartItemQuantity(activity: CartListActivity, cartItemId: String, quantity: Int) {
+        mFireStore.collection(Constants.CART_ITEMS)
+            .document(cartItemId)
+            .update(Constants.CART_QUANTITY, quantity.toString())
+            .addOnSuccessListener {
+                activity.cartItemUpdateSuccess()
+            }
+            .addOnFailureListener { e ->
+                activity.hideProgressDialog()
+                Log.e(activity.javaClass.simpleName, "Error while updating the cart item.", e)
+            }
+    }
+
+    fun removeCartItem(activity: CartListActivity, cartItemId: String) {
+        mFireStore.collection(Constants.CART_ITEMS)
+            .document(cartItemId)
+            .delete()
+            .addOnSuccessListener {
+                activity.cartItemRemoveSuccess()
+            }
+            .addOnFailureListener { e ->
+                activity.hideProgressDialog()
+                Log.e(activity.javaClass.simpleName, "Error while removing the cart item.", e)
+            }
+    }
+
+    // -------------------------------------------------------------------------------- Addresses
+
+    /**
+     * Creates the address when [addressId] is empty, otherwise replaces the address with that id.
+     */
+    fun saveAddress(activity: AddEditAddressActivity, address: Address, addressId: String) {
+        val addresses = mFireStore.collection(Constants.ADDRESSES)
+        val document = if (addressId.isEmpty()) addresses.document() else addresses.document(addressId)
+
+        document.set(address, SetOptions.merge())
+            .addOnSuccessListener {
+                activity.addressSaveSuccess()
+            }
+            .addOnFailureListener { e ->
+                activity.hideProgressDialog()
+                Log.e(activity.javaClass.simpleName, "Error while saving the address.", e)
+            }
+    }
+
+    fun getAddressesList(activity: AddressListActivity) {
+        mFireStore.collection(Constants.ADDRESSES)
+            .whereEqualTo(Constants.USER_ID, getCurrentUserID())
+            .get()
+            .addOnSuccessListener { result ->
+                val addressList: ArrayList<Address> = ArrayList()
+                for (document in result.documents) {
+                    val address = document.toObject(Address::class.java) ?: continue
+                    address.id = document.id
+                    addressList.add(address)
+                }
+                activity.addressListSuccess(addressList)
+            }
+            .addOnFailureListener { e ->
+                activity.hideProgressDialog()
+                Log.e(activity.javaClass.simpleName, "Error while getting the address list.", e)
+            }
+    }
+
+    fun deleteAddress(activity: AddressListActivity, addressId: String) {
+        mFireStore.collection(Constants.ADDRESSES)
+            .document(addressId)
+            .delete()
+            .addOnSuccessListener {
+                activity.addressDeleteSuccess()
+            }
+            .addOnFailureListener { e ->
+                activity.hideProgressDialog()
+                Log.e(activity.javaClass.simpleName, "Error while deleting the address.", e)
+            }
+    }
+
+    // ----------------------------------------------------------------------------------- Orders
+
+    /**
+     * Places an order as one Firestore transaction:
+     *  1. reads the current stock of every product in the order and stops if one has too little left,
+     *  2. writes the order,
+     *  3. for every item lowers the stock, records the sale for the farmer and empties the cart.
+     *
+     * Either all of these writes happen or none of them does. If another customer buys one of the
+     * products in the meantime, Firestore runs the function again with the new stock, so two
+     * customers can never both buy the last unit.
+     */
+    fun placeOrder(activity: CheckoutActivity, order: Order) {
+        val products = mFireStore.collection(Constants.PRODUCTS)
+        val orderDocument = mFireStore.collection(Constants.ORDERS).document()
+
+        mFireStore.runTransaction<Unit> { transaction ->
+            // Firestore requires every read of a transaction to come before its first write.
+            val stockBeforeOrder = order.items.map { item ->
+                val product = transaction.get(products.document(item.product_id))
+                val stock = product.getString(Constants.STOCK_QUANTITY)?.toIntOrNull() ?: 0
+                if (stock < item.cart_quantity.toInt()) {
+                    throw OutOfStockException(item.title)
+                }
+                stock
+            }
+
+            transaction.set(orderDocument, order)
+
+            for ((index, item) in order.items.withIndex()) {
+                val quantity = item.cart_quantity.toInt()
+
+                transaction.update(
+                    products.document(item.product_id),
+                    Constants.STOCK_QUANTITY,
+                    (stockBeforeOrder[index] - quantity).toString()
+                )
+
+                val soldProduct = SoldProduct(
+                    user_id = item.product_owner_id,
+                    buyer_id = order.user_id,
+                    product_id = item.product_id,
+                    title = item.title,
+                    price = item.price,
+                    sold_quantity = item.cart_quantity,
+                    image = item.image,
+                    order_id = orderDocument.id,
+                    order_datetime = order.order_datetime,
+                    total_amount = (item.price.toDoubleOrNull() ?: 0.0) * quantity,
+                    address = order.address
+                )
+                transaction.set(mFireStore.collection(Constants.SOLD_PRODUCTS).document(), soldProduct)
+
+                transaction.delete(mFireStore.collection(Constants.CART_ITEMS).document(item.id))
+            }
+        }
+            .addOnSuccessListener {
+                activity.orderPlacedSuccess()
+            }
+            .addOnFailureListener { e ->
+                // The exception thrown inside the transaction can arrive wrapped in another one.
+                val outOfStock = generateSequence<Throwable>(e) { it.cause }
+                    .filterIsInstance<OutOfStockException>()
+                    .firstOrNull()
+                activity.orderPlaceFailure(outOfStock?.productTitle)
+                Log.e(activity.javaClass.simpleName, "Error while placing the order.", e)
+            }
+    }
+
+    /**
+     * Orders placed by the logged in user, newest first.
+     */
+    fun getMyOrdersList(fragment: OrdersFragment) {
+        mFireStore.collection(Constants.ORDERS)
+            .whereEqualTo(Constants.USER_ID, getCurrentUserID())
+            .get()
+            .addOnSuccessListener { result ->
+                val ordersList: ArrayList<Order> = ArrayList()
+                for (document in result.documents) {
+                    val order = document.toObject(Order::class.java) ?: continue
+                    order.id = document.id
+                    ordersList.add(order)
+                }
+                ordersList.sortByDescending { it.order_datetime }
+                fragment.successMyOrdersList(ordersList)
+            }
+            .addOnFailureListener { e ->
+                fragment.hideProgressDialog()
+                Log.e(fragment.javaClass.simpleName, "Error while getting the orders list.", e)
+            }
+    }
+
+    /**
+     * Products of the logged in user (as a farmer) that customers have bought, newest first.
+     */
+    fun getSoldProductsList(fragment: OrdersFragment) {
+        mFireStore.collection(Constants.SOLD_PRODUCTS)
+            .whereEqualTo(Constants.USER_ID, getCurrentUserID())
+            .get()
+            .addOnSuccessListener { result ->
+                val soldProductsList: ArrayList<SoldProduct> = ArrayList()
+                for (document in result.documents) {
+                    val soldProduct = document.toObject(SoldProduct::class.java) ?: continue
+                    soldProduct.id = document.id
+                    soldProductsList.add(soldProduct)
+                }
+                soldProductsList.sortByDescending { it.order_datetime }
+                fragment.successSoldProductsList(soldProductsList)
+            }
+            .addOnFailureListener { e ->
+                fragment.hideProgressDialog()
+                Log.e(fragment.javaClass.simpleName, "Error while getting the sold products list.", e)
+            }
+    }
 }

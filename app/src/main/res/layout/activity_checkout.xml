@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorOffWhite"
+    android:orientation="vertical"
+    tools:context=".ui.activities.CheckoutActivity">
+
+    <include
+        android:id="@+id/toolbar"
+        layout="@layout/layout_toolbar" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/section_padding">
+
+            <ms.cs.farmconnect.utils.FCTextViewBold
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/lbl_items"
+                android:textColor="@color/item_value_text_color"
+                android:textSize="@dimen/section_label_textSize" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_cart_list_items"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false" />
+
+            <ms.cs.farmconnect.utils.FCTextViewBold
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/section_marginTop"
+                android:layout_marginBottom="@dimen/section_label_marginBottom"
+                android:text="@string/lbl_delivery_address"
+                android:textColor="@color/item_value_text_color"
+                android:textSize="@dimen/section_label_textSize" />
+
+            <include
+                android:id="@+id/address_block"
+                layout="@layout/layout_address_block" />
+
+            <ms.cs.farmconnect.utils.FCTextViewBold
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/section_marginTop"
+                android:layout_marginBottom="@dimen/section_label_marginBottom"
+                android:text="@string/lbl_payment_mode"
+                android:textColor="@color/item_value_text_color"
+                android:textSize="@dimen/section_label_textSize" />
+
+            <ms.cs.farmconnect.utils.FCTextView
+                android:id="@+id/tv_payment_mode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/item_grey_border_background"
+                android:padding="@dimen/section_padding"
+                android:text="@string/lbl_cash_on_delivery"
+                android:textColor="@color/colorSecondaryText"
+                android:textSize="@dimen/address_details_textSize" />
+
+            <ms.cs.farmconnect.utils.FCTextViewBold
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/section_marginTop"
+                android:layout_marginBottom="@dimen/section_label_marginBottom"
+                android:text="@string/lbl_amounts"
+                android:textColor="@color/item_value_text_color"
+                android:textSize="@dimen/section_label_textSize" />
+
+            <include
+                android:id="@+id/price_summary"
+                layout="@layout/layout_price_summary" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <ms.cs.farmconnect.utils.FCButton
+        android:id="@+id/btn_place_order"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/section_padding"
+        android:background="@drawable/button_background"
+        android:foreground="?attr/selectableItemBackground"
+        android:gravity="center"
+        android:paddingTop="@dimen/btn_padding"
+        android:paddingBottom="@dimen/btn_padding"
+        android:text="@string/btn_lbl_place_order"
+        android:textColor="@android:color/white"
+        android:textSize="@dimen/btn_textSize" />
+</LinearLayout>

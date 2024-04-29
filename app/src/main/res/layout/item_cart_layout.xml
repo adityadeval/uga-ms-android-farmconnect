@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/item_list_marginTop"
+    android:background="@color/colorWhite"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="@dimen/item_list_padding">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/rv_item_image_background"
+        android:padding="@dimen/item_image_padding">
+
+        <ImageView
+            android:id="@+id/iv_cart_item_image"
+            android:layout_width="@dimen/item_image_width"
+            android:layout_height="@dimen/item_image_height"
+            android:contentDescription="@string/content_description"
+            android:scaleType="fitXY" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/item_image_title_price_marginStart"
+        android:layout_marginEnd="@dimen/item_image_title_price_marginStart"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <ms.cs.farmconnect.utils.FCTextViewBold
+            android:id="@+id/tv_cart_item_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/item_value_text_color"
+            android:textSize="@dimen/rv_item_name_textSize"
+            tools:text="Fresh strawberries" />
+
+        <ms.cs.farmconnect.utils.FCTextView
+            android:id="@+id/tv_cart_item_price"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/rv_item_price_marginTop"
+            android:textColor="@color/item_value_text_color"
+            android:textSize="@dimen/rv_item_price_textSize"
+            android:textStyle="bold"
+            tools:text="$4" />
+
+        <!-- Read-only quantity (checkout, order details) or "Out of stock" (cart). -->
+        <ms.cs.farmconnect.utils.FCTextView
+            android:id="@+id/tv_cart_item_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/rv_item_price_marginTop"
+            android:textColor="@color/colorSecondaryText"
+            android:textSize="@dimen/rv_item_price_textSize"
+            android:visibility="gone"
+            tools:text="Quantity: 2" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ll_cart_quantity_controls"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ms.cs.farmconnect.utils.FCTextViewBold
+            android:id="@+id/tv_cart_quantity_minus"
+            android:layout_width="@dimen/quantity_button_size"
+            android:layout_height="@dimen/quantity_button_size"
+            android:background="@drawable/item_grey_border_background"
+            android:contentDescription="@string/content_description_decrease_quantity"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:text="@string/symbol_minus"
+            android:textColor="@color/item_value_text_color"
+            android:textSize="@dimen/quantity_button_textSize" />
+
+        <ms.cs.farmconnect.utils.FCTextViewBold
+            android:id="@+id/tv_cart_quantity"
+            android:layout_width="@dimen/quantity_button_size"
+            android:layout_height="@dimen/quantity_button_size"
+            android:gravity="center"
+            android:textColor="@color/item_value_text_color"
+            android:textSize="@dimen/rv_item_name_textSize"
+            tools:text="2" />
+
+        <ms.cs.farmconnect.utils.FCTextViewBold
+            android:id="@+id/tv_cart_quantity_plus"
+            android:layout_width="@dimen/quantity_button_size"
+            android:layout_height="@dimen/quantity_button_size"
+            android:background="@drawable/item_grey_border_background"
+            android:contentDescription="@string/content_description_increase_quantity"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:text="@string/symbol_plus"
+            android:textColor="@color/item_value_text_color"
+            android:textSize="@dimen/quantity_button_textSize" />
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/ib_delete_cart_item"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/item_image_title_price_marginStart"
+        android:background="@android:color/transparent"
+        android:contentDescription="@string/content_description_remove_item"
+        android:foreground="?attr/selectableItemBackgroundBorderless"
+        android:padding="@dimen/delete_icon_padding"
+        android:src="@drawable/ic_vector_delete" />
+</LinearLayout>

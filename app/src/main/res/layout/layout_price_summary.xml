@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Subtotal, delivery charge and total. Included in the cart, the checkout and the order details. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <ms.cs.farmconnect.utils.FCTextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/lbl_subtotal"
+            android:textColor="@color/colorSecondaryText"
+            android:textSize="@dimen/summary_textSize" />
+
+        <ms.cs.farmconnect.utils.FCTextView
+            android:id="@+id/tv_sub_total"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/item_value_text_color"
+            android:textSize="@dimen/summary_textSize" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/summary_row_marginTop"
+        android:orientation="horizontal">
+
+        <ms.cs.farmconnect.utils.FCTextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/lbl_delivery_charge"
+            android:textColor="@color/colorSecondaryText"
+            android:textSize="@dimen/summary_textSize" />
+
+        <ms.cs.farmconnect.utils.FCTextView
+            android:id="@+id/tv_delivery_charge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/item_value_text_color"
+            android:textSize="@dimen/summary_textSize" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/summary_row_marginTop"
+        android:orientation="horizontal">
+
+        <ms.cs.farmconnect.utils.FCTextViewBold
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/lbl_total_amount"
+            android:textColor="@color/item_value_text_color"
+            android:textSize="@dimen/summary_total_textSize" />
+
+        <ms.cs.farmconnect.utils.FCTextViewBold
+            android:id="@+id/tv_total_amount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/item_value_text_color"
+            android:textSize="@dimen/summary_total_textSize" />
+    </LinearLayout>
+</LinearLayout>
